@@ -69,5 +69,21 @@ public class Getting_Started {
                     .response();
 
             System.out.println(res.asString());
-        }
+
+            }
+
+        public void extract_single_value() {
+            String AppVersion = given()
+                    .header("Authorization", bearer_token)
+                    .baseUri(base_Uri)
+                    .when()
+                    .get("/config")
+                    .then()
+                    .statusCode(200)
+                    .body("AppVersion", equalTo(4047))
+                    .extract().path("AppVersion");
+
+            System.out.println(AppVersion);
+
     }
+}
