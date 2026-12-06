@@ -84,6 +84,7 @@ public class Getting_Started {
                     .extract().path("AppVersion");
 
             System.out.println(AppVersion);
+            System.out.println("testAPI");
 
     }
 }
