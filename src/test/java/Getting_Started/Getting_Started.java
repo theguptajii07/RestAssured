@@ -1,15 +1,21 @@
 package Getting_Started;
 
+import io.restassured.response.Response;
 import org.testng.annotations.Test;
+
+import java.security.PublicKey;
+
 import static io.restassured.RestAssured.*;
 import static org.hamcrest.Matchers.*;
 
 public class Getting_Started {
 
+    String base_Uri = "https://gt-app-enterprise-hccb-new.fieldassist.io/api/hccb/app-force-update";
+    String bearer_token = "Bearer 193017_12300498_7KESF0LFkbOplfpy%2FbjMdnms%2Fm%2B8H68vjF11VzxqURg%3D";
+
     @Test
     public void simple_get_request() {
 
-        String bearer_token = "Bearer 193017_12300498_7KESF0LFkbOplfpy%2FbjMdnms%2Fm%2B8H68vjF11VzxqURg%3D";
         int AppVersion = 4047;
         String AppVariant = "AUTO";
         int Soft_Update = 4047;
@@ -24,19 +30,19 @@ public class Getting_Started {
 
         given().
                 header("Authorization", bearer_token)
-                .baseUri("https://gt-app-enterprise-hccb-new.fieldassist.io/api/hccb/app-force-update")
+                .baseUri(base_Uri)
                 .when()
                 .get("/config")
                 .then().statusCode(200);
 
         given().
                 header("Authorization", bearer_token)
-                .baseUri("https://gt-app-enterprise-hccb-new.fieldassist.io/api/hccb/app-force-update")
+                .baseUri(base_Uri)
                 .when()
                 .get("/config")
                 .then().statusCode(200)
                 .body(
-                    "AppVersion", equalTo(AppVersion),
+                        "AppVersion", equalTo(AppVersion),
                         "AppVariant", equalTo(AppVariant),
                         "Soft_Update", equalTo(Soft_Update),
                         "Soft_Update_Msg", equalTo(Soft_Update_Msg),
@@ -48,5 +54,20 @@ public class Getting_Started {
                         "CohortId", equalTo(CohortId),
                         "IsCohortConfig", equalTo(IsCohortConfig)
                 );
+
     }
-}
+
+        @Test
+        public void extract_response_data() {
+            Response res = given()
+                    .header("Authorization", bearer_token)
+                    .baseUri(base_Uri)
+                    .when()
+                    .get("/config")
+                    .then()
+                    .extract()
+                    .response();
+
+            System.out.println(res.asString());
+        }
+    }
