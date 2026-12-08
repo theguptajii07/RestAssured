@@ -89,7 +89,7 @@ public class Getting_Started_Test {
                     .extract().path("AppVersion");
 
             System.out.println(AppVersion);
-            System.out.println("testAP");
+            System.out.println("testAPI");
 
     }
 }
