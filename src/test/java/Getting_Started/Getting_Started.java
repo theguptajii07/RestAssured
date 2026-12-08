@@ -1,7 +1,10 @@
 package Getting_Started;
 
+import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import org.testng.annotations.Test;
+import org.testng.annotations.BeforeClass;
+import io.github.cdimascio.dotenv.Dotenv;
 
 import java.security.PublicKey;
 
@@ -10,8 +13,15 @@ import static org.hamcrest.Matchers.*;
 
 public class Getting_Started {
 
-    String base_Uri = "https://gt-app-enterprise-hccb-new.fieldassist.io/api/hccb/app-force-update";
-    String bearer_token = "Bearer 193017_12300498_7KESF0LFkbOplfpy%2FbjMdnms%2Fm%2B8H68vjF11VzxqURg%3D";
+    private static Dotenv dotenv;
+    private static String bearer_token;
+
+    @BeforeClass
+    public static void setup(){
+        dotenv = Dotenv.load();
+        RestAssured.baseURI = dotenv.get("base_Uri");
+        bearer_token = dotenv.get("bearer_token");
+    }
 
     @Test
     public void simple_get_request() {
@@ -30,14 +40,12 @@ public class Getting_Started {
 
         given().
                 header("Authorization", bearer_token)
-                .baseUri(base_Uri)
                 .when()
                 .get("/config")
                 .then().statusCode(200);
 
         given().
                 header("Authorization", bearer_token)
-                .baseUri(base_Uri)
                 .when()
                 .get("/config")
                 .then().statusCode(200)
@@ -61,7 +69,6 @@ public class Getting_Started {
         public void extract_response_data() {
             Response res = given()
                     .header("Authorization", bearer_token)
-                    .baseUri(base_Uri)
                     .when()
                     .get("/config")
                     .then()
@@ -72,10 +79,10 @@ public class Getting_Started {
 
             }
 
+        @Test
         public void extract_single_value() {
-            String AppVersion = given()
+            int AppVersion = given()
                     .header("Authorization", bearer_token)
-                    .baseUri(base_Uri)
                     .when()
                     .get("/config")
                     .then()
