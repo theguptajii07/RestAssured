@@ -14,7 +14,12 @@ pipeline {
 
         stage('Run Rest Assured Tests') {
             steps {
-                sh 'mvn -B -Dmaven.test.failure.ignore=true clean test'
+                withCredentials([
+                        string(credentialsId: 'BASE_URI', variable: 'base_Uri'),
+                        string(credentialsId: 'BEARER_TOKEN', variable: 'bearer_token')
+                ]) {
+                    sh 'mvn -B -Dmaven.test.failure.ignore=true clean test'
+                }
             }
         }
     }
