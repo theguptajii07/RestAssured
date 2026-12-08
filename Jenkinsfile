@@ -14,11 +14,10 @@ pipeline {
 
         stage('Run Rest Assured Tests') {
             steps {
-                withCredentials([
-                        string(credentialsId: 'BASE_URI', variable: 'base_Uri'),
-                        string(credentialsId: 'BEARER_TOKEN', variable: 'bearer_token')
-                ]) {
+                withCredentials([file(credentialsId: 'DOTENV_FILE', variable: 'ENV_FILE')]) {
+                    sh 'cp "$ENV_FILE" .env'
                     sh 'mvn -B -Dmaven.test.failure.ignore=true clean test'
+                    sh 'rm -f .env'
                 }
             }
         }
