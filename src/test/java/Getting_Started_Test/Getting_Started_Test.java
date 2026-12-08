@@ -1,4 +1,4 @@
-package Getting_Started;
+package Getting_Started_Test;
 
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
@@ -6,12 +6,10 @@ import org.testng.annotations.Test;
 import org.testng.annotations.BeforeClass;
 import io.github.cdimascio.dotenv.Dotenv;
 
-import java.security.PublicKey;
-
 import static io.restassured.RestAssured.*;
 import static org.hamcrest.Matchers.*;
 
-public class Getting_Started {
+public class Getting_Started_Test {
 
     private static Dotenv dotenv;
     private static String bearer_token;
@@ -91,7 +89,7 @@ public class Getting_Started {
                     .extract().path("AppVersion");
 
             System.out.println(AppVersion);
-            System.out.println("testAPI");
+            System.out.println("testAP");
 
     }
 }
