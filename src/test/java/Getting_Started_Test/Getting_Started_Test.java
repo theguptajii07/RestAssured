@@ -116,8 +116,8 @@ public class Getting_Started_Test {
                 .extract()
                 .response();
 
-        int OutletId = res.jsonPath().getInt("[0][0].OutletId");
-        List<Integer> RouteIds = res.jsonPath().getList("[0][0].RouteIds");
+        int OutletId = res.jsonPath().getInt("[0][0].OutletId ");
+        List<Integer> RouteIds = res.jsonPath().getList("[0][0].RouteIds ");
 
         System.out.println("OutletId: " + OutletId + " | RouteIds: " + RouteIds);
         System.out.println("Complete Json: " + res.asPrettyString());
